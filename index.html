@@ -140,8 +140,7 @@ div.bay{white-space:nowrap;width:300px;margin-left:-150px;text-align:center;font
 <div id="flash"></div>
 <button id="mu" aria-label="Bật tắt nhạc">♪</button>
 <canvas></canvas>
-<div id="yt" style="position:fixed;left:8px;bottom:calc(64px + env(safe-area-inset-bottom,0px));width:200px;height:200px;z-index:60;visibility:hidden;border-radius:12px;overflow:hidden"><div id="ytp"></div></div>
-<audio id="nhac" src="jingle.mp3" preload="auto" loop playsinline></audio>
+<audio id="nhac" src="nhac-nen.mp3" preload="auto" loop playsinline autoplay></audio>
 <script>
 var $=function(s){return document.querySelector(s)},c=$('canvas'),x=c.getContext('2d'),sl=$('#sl'),W,H,F=[],S=[],opened=false,T=0,COL=['#ff4d6d','#3ee6a0','#ffd45e','#6fb4ff','#e28cff'];
 function fit(){var k=$('#card');if(!k.offsetHeight)return;k.style.zoom=1;k.style.maxHeight='none';var z=Math.max(.76,Math.min(1,(innerHeight-76)/k.offsetHeight));k.style.zoom=z;k.style.maxHeight=(innerHeight-72)/z+'px'}
@@ -169,17 +168,12 @@ requestAnimationFrame(draw)}draw();
 /* Jingle Bells (James Pierpont, 1857), dựng sẵn thành jingle.mp3 để chạm là phát ngay */
 var au=$('#nhac'),on=false,man='';
 function icon(v){on=v;$('#mu').textContent=v?'♪':'✕'}
-var yt=null,ytOK=false,duPhong=false,TU=50;
-window.onYouTubeIframeAPIReady=function(){yt=new YT.Player('ytp',{width:200,height:200,videoId:'7Bh8FOTNWAE',playerVars:{start:TU,playsinline:1,rel:0},events:{
-onReady:function(){ytOK=true;if(on&&!duPhong){au.pause();music(true)}},
-onStateChange:function(e){if(e.data===0){yt.seekTo(TU,true);yt.playVideo()}},
-onError:function(){duPhong=true;if(on)music(true)}}})};
-var sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
-function music(v){icon(v);var dung=ytOK&&!duPhong;$('#yt').style.visibility=v&&dung?'visible':'hidden';
-if(!v){au.pause();if(ytOK)yt.pauseVideo();return}
-if(dung){au.pause();yt.playVideo()}else{var p=au.play();if(p)p.catch(function(){icon(false)})}}
-document.addEventListener('visibilitychange',function(){if(document.hidden){au.pause();if(ytOK)yt.pauseVideo()}else if(on)music(true)});
-$('#mu').onclick=function(){music(!on)};
+var tat=false;
+function music(v){icon(v);if(!v){au.pause();return}var p=au.play();if(p)p.catch(function(){icon(false)})}
+music(true);
+['pointerdown','touchend','keydown'].forEach(function(k){document.addEventListener(k,function(e){if(!tat&&au.paused&&e.target.id!='mu')music(true)},true)});
+document.addEventListener('visibilitychange',function(){if(document.hidden)au.pause();else if(on)music(true)});
+$('#mu').onclick=function(){tat=on;music(!on)};
 $('#env').onclick=function(){music(true);var e=this;e.style.display='none';$('#flash').className='go';for(var i=0;i<5;i++)setTimeout(function(){boom(R(W*.15,W*.85),R(H*.2,H*.7))},i*180);
 setTimeout(function(){opened=true;$('#mu').style.display='block';$('#dh').style.display='flex';c.style.opacity=.75;den('cay')},450)};
 /* ===== Chuyển màn ===== */
