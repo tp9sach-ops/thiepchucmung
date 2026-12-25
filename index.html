@@ -2,6 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Giáng Sinh an lành – Bánh sầu riêng 9 Sạch</title>
+<meta name="robots" content="noindex,nofollow,noimageindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="🎄 Thiệp Giáng Sinh gửi anh chị em 9 Sạch">
 <meta property="og:description" content="Chạm để mở thiệp.">
@@ -41,9 +42,51 @@ p{font-size:14px;line-height:1.65;margin-bottom:9px}
 #sl{position:fixed;z-index:4;left:0;top:0;width:min(94vw,560px);pointer-events:none;filter:drop-shadow(0 0 7px #ffd97a)}
 #mu{display:none;position:fixed;z-index:9;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:2px solid #f3cd6b;background:#6d0717;color:#ffe29a;font-size:19px}
 @media(max-height:700px){#card img{width:60px}h1{font-size:42px}p{font-size:13px;line-height:1.5}}
+/* ===== Cây thông, album, vũ trụ Noel ===== */
+#red{position:fixed;inset:0;opacity:0;transition:opacity 1.2s;pointer-events:none;background:radial-gradient(circle at 50% 45%,#e3153f,#94062b 45%,#3d0214)}
+body.do #red{opacity:1}body.do .moon,body.do .au,body.do .fx{opacity:0}
+.moon,.au,.fx{transition:opacity 1s}
+.scene{display:none;position:fixed;inset:0;z-index:3}
+.scene.on{display:block;animation:fade .9s ease-out}
+@keyframes fade{from{opacity:0}}
+#cay canvas{position:absolute;inset:0;z-index:0;pointer-events:auto}
+#mc{position:absolute;left:0;right:0;top:45%;text-align:center;pointer-events:none;font:400 clamp(52px,16vw,112px)/.95 'Great Vibes',cursive;color:#ffe08a;text-shadow:0 2px 0 #a96b10,0 0 18px #ffb52e,0 4px 26px #5a0014}
+#mc span{display:block;opacity:0;animation:viet 1.3s ease-out forwards;animation-delay:2.6s}
+#mc span+span{animation-delay:3.3s}
+@keyframes viet{from{opacity:0;transform:translateY(24px) scale(1.5);filter:blur(10px)}to{opacity:1}}
+.nut{border:2px solid #fff0b8;border-radius:40px;padding:13px 26px;cursor:pointer;font:700 15px 'Be Vietnam Pro',Arial;color:#6d0717;background:linear-gradient(180deg,#fff3bf,#f3c14f);box-shadow:0 0 24px #ffd45ebb}
+#moThiep{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(68px + env(safe-area-inset-bottom));white-space:nowrap;z-index:2;animation:up2 .8s 4s both}
+@keyframes up2{from{opacity:0;margin-bottom:-30px}}
+#card .nut{margin-top:12px}
+body.do #card{margin:0 0 56px}
+#album{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:54px 14px 90px;text-align:center}
+#album h3,#vt .td{font:400 clamp(34px,10vw,52px)/1.25 'Great Vibes',cursive;color:#ffe29a;text-shadow:0 0 16px #ff9d2e}
+#album>p{color:#ffdce2;margin:2px auto 8px;max-width:520px}
+#luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 14px;max-width:760px;margin:22px auto 30px}
+@media(min-width:700px){#luoi{grid-template-columns:repeat(3,1fr)}}
+.pl{position:relative;border:0;cursor:pointer;background:#fffdf6;padding:7px 7px 4px;box-shadow:0 10px 24px #0007;transform:rotate(var(--r));opacity:0;translate:0 60px;transition:opacity .7s,translate .7s,transform .25s}
+.pl.hien{opacity:1;translate:0 0}
+.pl:before{content:'';position:absolute;top:-11px;left:50%;width:58px;height:21px;margin-left:-29px;background:#f3cd6bcc;transform:rotate(-3deg)}
+.pl:active{transform:scale(1.04)}
+.pl img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.pl span{display:block;white-space:nowrap;font:400 clamp(16px,4.6vw,21px)/1.6 'Great Vibes',cursive;color:#a1102a}
+#vt{touch-action:none;overflow:hidden;cursor:grab}
+#vt .td{position:absolute;top:14px;left:0;right:0;text-align:center;z-index:2000;pointer-events:none}
+#vt .gy{position:absolute;left:0;right:0;bottom:74px;text-align:center;color:#ffd9df;font-size:12px;z-index:2000;pointer-events:none}
+.bay{position:absolute;left:50%;top:50%;will-change:transform,opacity}
+img.bay{width:92px;height:115px;margin:-57px 0 0 -46px;object-fit:cover;border:2px solid #ffd9e0;border-radius:8px;box-shadow:0 0 14px #ff8fa8}
+div.bay{white-space:nowrap;width:300px;margin-left:-150px;text-align:center;font-weight:700;font-size:15px;color:#fff;text-shadow:0 0 8px #ffc2d0;pointer-events:none}
+#dh{display:none;position:fixed;z-index:9;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));right:66px;gap:6px}
+#dh button{flex:1;max-width:120px;height:44px;border-radius:24px;border:1px solid #f3cd6b99;background:#4a0413d9;color:#ffe29a;font:600 12px 'Be Vietnam Pro',Arial;cursor:pointer}
+#dh button.chon{background:#f3c14f;color:#4a0413}
+#to_anh{display:none;position:fixed;inset:0;z-index:20;background:#1a0008ee;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#to_anh.on{display:flex;animation:fade .3s}
+#to_anh img{max-width:92vw;max-height:74vh;border:8px solid #fffdf6;border-radius:6px;box-shadow:0 0 50px #ff7d9c}
+#to_anh div{display:flex;gap:12px}
+#to_anh button{width:52px;height:46px;border-radius:24px;border:1px solid #f3cd6b;background:#6d0717;color:#ffe29a;font-size:20px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.au,#env img,.li i{animation:none}}
 </style></head><body>
-<div class="au"></div><div class="moon"></div><div class="li" id="li"></div>
+<div id="red"></div><div class="au"></div><div class="moon"></div><div class="li" id="li"></div>
 <svg class="fx" viewBox="0 0 400 100" preserveAspectRatio="xMidYMax slice">
 <path d="M0 70Q90 40 190 68T400 55V100H0Z" fill="#8fa8e0"/>
 <g fill="#0b3d3a"><path id="t" d="M35 18l15 22h-8l14 20h-9l13 20H10l13-20h-9l14-20h-8Z"/><use href="#t" x="325" y="-6"/><use href="#t" transform="translate(52 34) scale(.6)"/><use href="#t" transform="translate(295 32) scale(.6)"/></g>
@@ -87,14 +130,20 @@ p{font-size:14px;line-height:1.65;margin-bottom:9px}
 <p>Kính chúc anh chị em cùng gia đình một mùa Giáng Sinh <b>an lành, ấm áp</b>, dồi dào sức khỏe, và một năm mới <b>hạnh phúc, thịnh vượng, bứt phá thành công!</b></p>
 <div class="sg">Merry Christmas &amp; Happy New Year 2027</div>
 <b>Công ty TNHH MTV 9 Sạch</b>
+<div><button class="nut" id="xemAnh">📸 Khoảnh khắc Giáng Sinh</button></div>
 </main>
+<section class="scene" id="cay"><canvas id="cv"></canvas><div id="mc"><span>Merry</span><span>Christmas</span></div><button class="nut" id="moThiep">💌 Mở thiệp chúc mừng</button></section>
+<section class="scene" id="album"><h3>Khoảnh khắc trao quà</h3><p>Mỗi nụ cười nhận quà hôm nay đều có công của anh chị em 9 Sạch. Chạm vào ảnh để xem lớn.</p><div id="luoi"></div><button class="nut" id="sangVT">✨ Vũ trụ Giáng Sinh</button></section>
+<section class="scene" id="vt"><div class="td">Giáng Sinh An Lành</div><div class="gy">Vuốt để xoay · Chạm ảnh để xem lớn</div></section>
+<nav id="dh"><button data-m="cay">🎄 Cây thông</button><button data-m="card">💌 Thiệp</button><button data-m="album">📸 Ảnh</button><button data-m="vt">✨ Vũ trụ</button></nav>
+<div id="to_anh"><img alt="Khoảnh khắc trao quà"><div><button data-b="-1" aria-label="Ảnh trước">‹</button><button data-b="0" aria-label="Đóng">✕</button><button data-b="1" aria-label="Ảnh sau">›</button></div></div>
 <div id="flash"></div>
 <button id="mu" aria-label="Bật tắt nhạc">♪</button>
 <canvas></canvas>
 <audio id="nhac" src="jingle.mp3" preload="auto" loop playsinline></audio>
 <script>
 var $=function(s){return document.querySelector(s)},c=$('canvas'),x=c.getContext('2d'),sl=$('#sl'),W,H,F=[],S=[],opened=false,T=0,COL=['#ff4d6d','#3ee6a0','#ffd45e','#6fb4ff','#e28cff'];
-function fit(){var k=$('#card');if(!k.offsetHeight)return;k.style.zoom=1;k.style.maxHeight='none';var z=Math.max(.76,Math.min(1,innerHeight*.86/k.offsetHeight));k.style.zoom=z;k.style.maxHeight=88/z+'vh'}
+function fit(){var k=$('#card');if(!k.offsetHeight)return;k.style.zoom=1;k.style.maxHeight='none';var z=Math.max(.76,Math.min(1,(innerHeight-76)/k.offsetHeight));k.style.zoom=z;k.style.maxHeight=(innerHeight-72)/z+'px'}
 function size(){var d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}size();onresize=function(){size();fit()};
 function R(a,b){return a+Math.random()*(b-a)}
 function pick(){return COL[R(0,COL.length)|0]}
@@ -107,7 +156,7 @@ function draw(){T++;x.clearRect(0,0,W,H);
 var w=sl.getBoundingClientRect().width,p=(T%720)/720,sx=-w+p*(W+w*1.1),sy=H*.025+Math.sin(p*12)*H*.018;
 sl.style.transform='translate('+sx+'px,'+sy+'px) rotate('+Math.cos(p*12)*3+'deg)';
 for(var j=0;j<3;j++)S.push({x:sx+R(0,20),y:sy+w*R(.1,.22),vx:R(-1.5,-.2),vy:R(-.3,.7),l:1,c:j?'#ffe58a':'#fff'});
-if(opened&&T%80==0)boom(R(W*.1,W*.9),R(H*.08,H*.45));
+if(opened&&T%80==0&&man!='album')boom(R(W*.1,W*.9),R(H*.08,H*.45));
 F.forEach(function(f){f.a+=.025;if(f.t<2){f.y+=f.v;f.x+=Math.sin(f.a)*.6;if(f.y>H+30){f.y=-30;f.x=R(0,W)}}
 x.save();x.translate(f.x,f.y);var s=f.s;
 if(f.t==0){x.fillStyle='#ffffffcc';x.beginPath();x.arc(0,0,s,0,7);x.fill()}
@@ -117,12 +166,77 @@ x.restore()});
 S=S.filter(function(q){q.x+=q.vx;q.y+=q.vy;q.vy+=.035;q.l-=.016;if(q.l<=0)return false;x.save();x.globalAlpha=q.l;x.translate(q.x,q.y);x.fillStyle=q.c;star(2+q.l*4);x.restore();return true});
 requestAnimationFrame(draw)}draw();
 /* Jingle Bells (James Pierpont, 1857), dựng sẵn thành jingle.mp3 để chạm là phát ngay */
-var au=$('#nhac'),on=false;
+var au=$('#nhac'),on=false,man='';
 function icon(v){on=v;$('#mu').textContent=v?'♪':'✕'}
 function music(v){icon(v);if(!v){au.pause();return}var p=au.play();if(p)p.catch(function(){icon(false)})}
 document.addEventListener('visibilitychange',function(){if(document.hidden)au.pause();else if(on)music(true)});
 $('#mu').onclick=function(){music(!on)};
 $('#env').onclick=function(){music(true);var e=this;e.style.display='none';$('#flash').className='go';for(var i=0;i<5;i++)setTimeout(function(){boom(R(W*.15,W*.85),R(H*.2,H*.7))},i*180);
-setTimeout(function(){opened=true;$('#card').style.display='block';fit();if(document.fonts)document.fonts.ready.then(fit);$('#mu').style.display='block';c.style.opacity=.6},450)};
+setTimeout(function(){opened=true;$('#mu').style.display='block';$('#dh').style.display='flex';c.style.opacity=.75;den('cay')},450)};
+/* ===== Chuyển màn ===== */
+function den(m){man=m;document.body.classList.add('do');
+['cay','album','vt'].forEach(function(i){$('#'+i).classList.toggle('on',i==m)});
+var k=$('#card');k.style.display=m=='card'?'block':'none';if(m=='card'){fit();if(document.fonts)document.fonts.ready.then(fit)}
+sl.style.display=(m=='album'||m=='vt')?'none':'';
+[].forEach.call(document.querySelectorAll('#dh button'),function(b){b.classList.toggle('chon',b.dataset.m==m)});
+if(m=='cay')moCay();if(m=='album')moAlbum();if(m=='vt')moVT()}
+[].forEach.call(document.querySelectorAll('#dh button'),function(b){b.onclick=function(){den(b.dataset.m)}});
+$('#moThiep').onclick=function(){den('card')};$('#xemAnh').onclick=function(){den('album')};$('#sangVT').onclick=function(){den('vt')};
+
+/* ===== Cây thông 3D bằng hạt sáng ===== */
+var cv=$('#cv'),g=cv.getContext('2d'),P=[],GL={},t0=0,rafC=0,CW,CH;
+function glow(col){if(GL[col])return GL[col];var o=document.createElement('canvas');o.width=o.height=32;var q=o.getContext('2d'),r=q.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'#fff');r.addColorStop(.25,col);r.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=r;q.fillRect(0,0,32,32);return GL[col]=o}
+(function(){var i,h;
+for(i=0;i<1500;i++){h=1-Math.sqrt(Math.random());var tang=.72+.28*(1-(h*7%1));P.push({h:h,a:R(0,6.283),r:(1-h)*tang*R(.55,1),s:R(5,11),c:['#1f9e6a','#5cc99a','#bfeedd','#e9fff6','#2f7f62'][i%5],k:0})}
+for(i=0;i<150;i++){h=i/150;P.push({h:h*.96,a:h*40,r:(1-h*.96)*1.04,s:9,c:'#ffd45e',k:1})}
+for(i=0;i<70;i++){h=Math.pow(Math.random(),1.4)*.92;P.push({h:h,a:R(0,6.283),r:(1-h)*.95,s:R(13,20),c:['#ff3355','#ffd45e','#ff8ad0','#6fd0ff'][i%4],k:2})}})();
+function hop(px,py,w,h,col,rb){g.fillStyle=col;g.fillRect(px-w/2,py-h,w,h);g.fillStyle='#0003';g.fillRect(px+w*.18,py-h,w*.32,h);g.fillStyle=rb;g.fillRect(px-w*.09,py-h,w*.18,h);g.fillRect(px-w*.55,py-h-h*.16,w*1.1,h*.2);g.strokeStyle=rb;g.lineWidth=w*.07;g.beginPath();g.ellipse(px-w*.16,py-h*1.26,w*.16,h*.1,.5,0,7);g.ellipse(px+w*.16,py-h*1.26,w*.16,h*.1,-.5,0,7);g.stroke()}
+function veCay(t){if(man!='cay'){rafC=0;return}
+var d=Math.min(2,devicePixelRatio||1);if(CW!=innerWidth||CH!=innerHeight){CW=innerWidth;CH=innerHeight;cv.width=CW*d;cv.height=CH*d;g.setTransform(d,0,0,d,0,0)}
+var e=(t-t0)/1000,moc=Math.min(1,e/2.8),cao=Math.min(CH*.62,CW*1.35),rong=cao*.36,x0=CW/2,day=Math.min(CH*.5+cao*.48,CH-126-cao*.2);
+g.clearRect(0,0,CW,CH);
+g.globalCompositeOperation='source-over';var s0=g.createRadialGradient(x0,day,0,x0,day,rong*1.8);s0.addColorStop(0,'#ffd0d855');s0.addColorStop(1,'#ffd0d800');g.fillStyle=s0;g.fillRect(0,day-rong*1.8,CW,rong*3.6);
+g.fillStyle='#4a2410';g.fillRect(x0-rong*.09,day-cao*.08,rong*.18,cao*.1);
+var L=P.map(function(p){var a=p.a+e*.45;return{p:p,z:Math.sin(a),x:x0+Math.cos(a)*p.r*rong,y:day-cao*.07-p.h*cao*.88+Math.sin(a)*p.r*rong*.2}}).sort(function(a,b){return a.z-b.z});
+L.forEach(function(q){var p=q.p;if(p.h>moc*1.02)return;var sz=p.s*(1+q.z*.2)*cao/520;
+g.globalCompositeOperation=p.k==1?'lighter':'source-over';g.globalAlpha=(.62+q.z*.38)*(p.k==1?.65+.35*Math.sin(e*5+p.h*60):1);
+g.drawImage(glow(p.c),q.x-sz,q.y-sz,sz*2,sz*2)});
+g.globalCompositeOperation='source-over';g.globalAlpha=1;
+if(moc>.9){var sy=day-cao*.97,R1=cao*.055*(1+.08*Math.sin(e*4)),k;g.globalCompositeOperation='lighter';g.drawImage(glow('#ffd45e'),x0-R1*3,sy-R1*3,R1*6,R1*6);g.globalCompositeOperation='source-over';g.fillStyle='#fff0a8';g.beginPath();for(k=0;k<10;k++){var rr=k%2?R1*.45:R1*1.25,an=k*Math.PI/5-Math.PI/2;g.lineTo(x0+Math.cos(an)*rr,sy+Math.sin(an)*rr)}g.fill()}
+var u=rong*.34,len=Math.max(0,Math.min(1,(e-1.4)/.9)),yy=day+u*.45+(1-len)*60;g.globalAlpha=len;
+hop(x0-u*2.3,yy,u*1.1,u*.95,'#f4ecd8','#c9142f');hop(x0-u*1.15,yy+6,u*.9,u*.72,'#e0a62e','#fff2c2');hop(x0+u*.1,yy+9,u*1.25,u*.9,'#c9142f','#ffd45e');hop(x0+u*1.35,yy+4,u*.85,u*.7,'#14704a','#ffd45e');hop(x0+u*2.35,yy,u*1.05,u*1.05,'#b30f2a','#f4ecd8');g.globalAlpha=1;
+rafC=requestAnimationFrame(veCay)}
+function moCay(){t0=performance.now();CW=0;var m=$('#mc');m.innerHTML=m.innerHTML;if(!rafC)rafC=requestAnimationFrame(veCay)}
+cv.onclick=function(e){boom(e.clientX,e.clientY)};
+
+/* ===== Album ===== */
+var SO=15,A=[],CHU=['Merry Christmas','Giáng Sinh an lành','Niềm vui trao tay','Ấm áp yêu thương','Cảm ơn quý khách'],qs=null;
+for(var i=1;i<=SO;i++)A.push('anh/'+i+'.jpg');
+function moAlbum(){var L=$('#luoi');$('#album').scrollTop=0;if(L.children.length)return;
+qs=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('hien');qs.unobserve(e.target)}})}):null;
+A.forEach(function(u,i){var b=document.createElement('button');b.className='pl';b.style.setProperty('--r',((i%3)-1)*2.4+'deg');b.innerHTML='<img src="'+u+'" alt="Khoảnh khắc trao quà '+(i+1)+'" loading="lazy" decoding="async"><span>'+CHU[i%CHU.length]+'</span>';b.onclick=function(){xem(i)};L.appendChild(b);if(qs)qs.observe(b);else b.classList.add('hien')})}
+
+/* ===== Xem ảnh lớn ===== */
+var hop_anh=$('#to_anh'),cur=0;
+function xem(i){cur=(i+SO)%SO;hop_anh.querySelector('img').src=A[cur];hop_anh.classList.add('on')}
+hop_anh.onclick=function(e){var b=e.target.dataset.b;if(b==='1'||b==='-1')xem(cur+ +b);else if(e.target.tagName!='IMG')hop_anh.classList.remove('on')};
+
+/* ===== Vũ trụ Giáng Sinh ===== */
+var V=[],goc=0,nghieng=0,van=.0022,rafV=0,keo=null,daKeo=0,vt=$('#vt'),LOI=['Giáng Sinh an lành','Chúc bạn một Noel thật ấm','Merry Christmas','Mạnh khỏe, bình an','Cảm ơn anh chị em 9 Sạch','Năm mới bứt phá','Gửi bạn một cái ôm đêm Noel','Hạnh phúc, thịnh vượng','Mùa nào mình cũng có nhau'];
+function taoVT(){if(V.length)return;var n=SO+24;for(var i=0;i<n;i++){var anh=i%13<5&&V.filter(function(v){return v.i!=null}).length<SO,el;
+var k=V.filter(function(v){return v.i!=null}).length;
+if(anh){el=document.createElement('img');el.src=A[k];el.alt='';el.draggable=false;el.dataset.i=k}else{el=document.createElement('div');el.textContent=LOI[i%LOI.length]}
+el.className='bay';vt.appendChild(el);V.push({el:el,i:anh?k:null,a:i*2.39996,h:((i+.5)/n-.5)*2,r:anh?.85+(i%3)*.12:.55+(i%5)*.17})}}
+function veVT(){if(man!='vt'){rafV=0;return}
+if(!keo){goc+=van;van+=(.0022-van)*.02}
+var R0=Math.max(170,Math.min(innerWidth*.62,430)),H0=innerHeight*.36;
+V.forEach(function(v){var a=v.a+goc,z=Math.sin(a)*v.r,x=Math.cos(a)*v.r*R0,y=v.h*H0+z*nghieng,s=1/(1.55-z*.62);
+v.el.style.transform='translate3d('+x*s+'px,'+y*s+'px,0) scale('+s+')';v.el.style.opacity=Math.max(.15,Math.min(1,.62+z*.55));v.el.style.zIndex=(z*400+600)|0});
+rafV=requestAnimationFrame(veVT)}
+function moVT(){taoVT();if(!rafV)rafV=requestAnimationFrame(veVT)}
+vt.onpointerdown=function(e){keo={x:e.clientX,y:e.clientY};daKeo=0;van=0;var t=e.target;keo.i=t.dataset.i};
+vt.onpointermove=function(e){if(!keo)return;var dx=e.clientX-keo.x,dy=e.clientY-keo.y;daKeo+=Math.abs(dx)+Math.abs(dy);van=-dx*.005;goc+=van;nghieng=Math.max(-110,Math.min(110,nghieng+dy*.5));keo.x=e.clientX;keo.y=e.clientY};
+onpointerup=function(){if(!keo)return;if(daKeo<10&&keo.i!=null)xem(+keo.i);keo=null};
+onpointercancel=function(){keo=null};
 var ten=(new URLSearchParams(location.search).get('ten')||'').trim().slice(0,40);if(ten)$('#to').textContent='Kính gửi: '+ten;
 </script></body></html>
