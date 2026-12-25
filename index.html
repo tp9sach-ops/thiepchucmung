@@ -91,6 +91,7 @@ p{font-size:14px;line-height:1.65;margin-bottom:9px}
 <div id="flash"></div>
 <button id="mu" aria-label="Bật tắt nhạc">♪</button>
 <canvas></canvas>
+<audio id="nhac" src="jingle.mp3" preload="auto" loop playsinline></audio>
 <script>
 var $=function(s){return document.querySelector(s)},c=$('canvas'),x=c.getContext('2d'),sl=$('#sl'),W,H,F=[],S=[],opened=false,T=0,COL=['#ff4d6d','#3ee6a0','#ffd45e','#6fb4ff','#e28cff'];
 function fit(){var k=$('#card');if(!k.offsetHeight)return;k.style.zoom=1;k.style.maxHeight='none';var z=Math.max(.76,Math.min(1,innerHeight*.86/k.offsetHeight));k.style.zoom=z;k.style.maxHeight=88/z+'vh'}
@@ -115,22 +116,13 @@ else{x.fillStyle='#fff0b0';star(Math.abs(Math.sin(f.a))*s*2)}
 x.restore()});
 S=S.filter(function(q){q.x+=q.vx;q.y+=q.vy;q.vy+=.035;q.l-=.016;if(q.l<=0)return false;x.save();x.globalAlpha=q.l;x.translate(q.x,q.y);x.fillStyle=q.c;star(2+q.l*4);x.restore();return true});
 requestAnimationFrame(draw)}draw();
-/* Jingle Bells (James Pierpont, 1857): giai điệu, bè trầm, hợp âm và chuông xe */
-var AC,out,noise,on=false,n=0,next=0,tm;
-var M=('E E E2 E E E2 E G C D E4 F F F F F E E E E D D E D2 G2 E E E2 E E E2 E G C D E4 F F F F F E E E G G F D C4').split(' ');
-var HZ={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99},CH={C:[130.8,329.6,392],F:[174.6,349.2,440],G:[196,293.7,392]};
-var BAR='C C C C F C G G C C C C F C G C'.split(' '),SEQ=[],beat=0;
-M.forEach(function(m){var len=+m[1]||1;SEQ[beat]=[HZ[m[0]],len];beat+=len});
-function tone(f,t,d,v,type){var o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)}
-function bells(t,v){var s=AC.createBufferSource(),h=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noise;h.type='bandpass';h.frequency.value=7500;h.Q.value=3;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);s.connect(h);h.connect(g);g.connect(out);s.start(t)}
-function sched(){var step=.21;while(next<AC.currentTime+.3){var i=n%beat,m=SEQ[i],ch=CH[BAR[(i/4|0)%BAR.length]];
-if(m){tone(m[0],next,m[1]*step+.15,.16,'triangle');tone(m[0]*2,next,.3,.05,'sine')}
-if(i%2==0)tone(ch[0]*(i%4?1.5:1),next,.3,.14,'sine');else{tone(ch[1],next,.14,.04,'square');tone(ch[2],next,.14,.04,'square')}
-bells(next,i%2?.5:.22);n++;next+=step}}
-function music(v){on=v;clearInterval(tm);$('#mu').textContent=v?'♪':'✕';try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();noise=AC.createBuffer(1,AC.sampleRate*.1,AC.sampleRate);var a=noise.getChannelData(0);for(var i=0;i<a.length;i++)a[i]=R(-1,1)}
-if(out)out.disconnect();if(v){out=AC.createGain();out.connect(AC.destination);AC.resume();next=AC.currentTime+.05;n=0;sched();tm=setInterval(sched,100)}}catch(e){}}
+/* Jingle Bells (James Pierpont, 1857), dựng sẵn thành jingle.mp3 để chạm là phát ngay */
+var au=$('#nhac'),on=false;
+function icon(v){on=v;$('#mu').textContent=v?'♪':'✕'}
+function music(v){icon(v);if(!v){au.pause();return}var p=au.play();if(p)p.catch(function(){icon(false)})}
+document.addEventListener('visibilitychange',function(){if(document.hidden)au.pause();else if(on)music(true)});
 $('#mu').onclick=function(){music(!on)};
-$('#env').onclick=function(){var e=this;e.style.display='none';$('#flash').className='go';for(var i=0;i<5;i++)setTimeout(function(){boom(R(W*.15,W*.85),R(H*.2,H*.7))},i*180);music(true);
+$('#env').onclick=function(){music(true);var e=this;e.style.display='none';$('#flash').className='go';for(var i=0;i<5;i++)setTimeout(function(){boom(R(W*.15,W*.85),R(H*.2,H*.7))},i*180);
 setTimeout(function(){opened=true;$('#card').style.display='block';fit();if(document.fonts)document.fonts.ready.then(fit);$('#mu').style.display='block';c.style.opacity=.6},450)};
 var ten=(new URLSearchParams(location.search).get('ten')||'').trim().slice(0,40);if(ten)$('#to').textContent='Kính gửi: '+ten;
 </script></body></html>
