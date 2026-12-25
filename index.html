@@ -140,6 +140,7 @@ div.bay{white-space:nowrap;width:300px;margin-left:-150px;text-align:center;font
 <div id="flash"></div>
 <button id="mu" aria-label="Bật tắt nhạc">♪</button>
 <canvas></canvas>
+<div id="yt" style="position:fixed;left:8px;bottom:calc(64px + env(safe-area-inset-bottom,0px));width:200px;height:200px;z-index:60;visibility:hidden;border-radius:12px;overflow:hidden"><div id="ytp"></div></div>
 <audio id="nhac" src="jingle.mp3" preload="auto" loop playsinline></audio>
 <script>
 var $=function(s){return document.querySelector(s)},c=$('canvas'),x=c.getContext('2d'),sl=$('#sl'),W,H,F=[],S=[],opened=false,T=0,COL=['#ff4d6d','#3ee6a0','#ffd45e','#6fb4ff','#e28cff'];
@@ -168,8 +169,16 @@ requestAnimationFrame(draw)}draw();
 /* Jingle Bells (James Pierpont, 1857), dựng sẵn thành jingle.mp3 để chạm là phát ngay */
 var au=$('#nhac'),on=false,man='';
 function icon(v){on=v;$('#mu').textContent=v?'♪':'✕'}
-function music(v){icon(v);if(!v){au.pause();return}var p=au.play();if(p)p.catch(function(){icon(false)})}
-document.addEventListener('visibilitychange',function(){if(document.hidden)au.pause();else if(on)music(true)});
+var yt=null,ytOK=false,duPhong=false,TU=50;
+window.onYouTubeIframeAPIReady=function(){yt=new YT.Player('ytp',{width:200,height:200,videoId:'7Bh8FOTNWAE',playerVars:{start:TU,playsinline:1,rel:0},events:{
+onReady:function(){ytOK=true;if(on&&!duPhong){au.pause();music(true)}},
+onStateChange:function(e){if(e.data===0){yt.seekTo(TU,true);yt.playVideo()}},
+onError:function(){duPhong=true;if(on)music(true)}}})};
+var sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
+function music(v){icon(v);var dung=ytOK&&!duPhong;$('#yt').style.visibility=v&&dung?'visible':'hidden';
+if(!v){au.pause();if(ytOK)yt.pauseVideo();return}
+if(dung){au.pause();yt.playVideo()}else{var p=au.play();if(p)p.catch(function(){icon(false)})}}
+document.addEventListener('visibilitychange',function(){if(document.hidden){au.pause();if(ytOK)yt.pauseVideo()}else if(on)music(true)});
 $('#mu').onclick=function(){music(!on)};
 $('#env').onclick=function(){music(true);var e=this;e.style.display='none';$('#flash').className='go';for(var i=0;i<5;i++)setTimeout(function(){boom(R(W*.15,W*.85),R(H*.2,H*.7))},i*180);
 setTimeout(function(){opened=true;$('#mu').style.display='block';$('#dh').style.display='flex';c.style.opacity=.75;den('cay')},450)};
@@ -229,7 +238,7 @@ function moCay(){t0=performance.now();CW=0;var m=$('#mc');m.innerHTML=m.innerHTM
 cv.onclick=function(e){boom(e.clientX,e.clientY)};
 
 /* ===== Album ===== */
-var SO=15,A=[],CHU=['Merry Christmas','Giáng Sinh an lành','Niềm vui trao tay','Ấm áp yêu thương','Cảm ơn quý khách'],qs=null;
+var SO=24,A=[],CHU=['Merry Christmas','Giáng Sinh an lành','Niềm vui trao tay','Ấm áp yêu thương','Cảm ơn quý khách'],qs=null;
 for(var i=1;i<=SO;i++)A.push('anh/'+i+'.jpg');
 function moAlbum(){var L=$('#luoi');$('#album').scrollTop=0;if(L.children.length)return;
 qs=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('hien');qs.unobserve(e.target)}})}):null;
@@ -242,7 +251,7 @@ hop_anh.onclick=function(e){var b=e.target.dataset.b;if(b==='1'||b==='-1')xem(cu
 
 /* ===== Vũ trụ Giáng Sinh ===== */
 var V=[],goc=0,nghieng=0,van=.0022,rafV=0,keo=null,daKeo=0,vt=$('#vt'),LOI=['Giáng Sinh an lành','Chúc bạn một Noel thật ấm','Merry Christmas','Mạnh khỏe, bình an','Cảm ơn anh chị em 9 Sạch','Năm mới bứt phá','Gửi bạn một cái ôm đêm Noel','Hạnh phúc, thịnh vượng','Mùa nào mình cũng có nhau'];
-function taoVT(){if(V.length)return;var n=SO+24;for(var i=0;i<n;i++){var anh=i%13<5&&V.filter(function(v){return v.i!=null}).length<SO,el;
+function taoVT(){if(V.length)return;var n=SO+24;for(var i=0;i<n;i++){var anh=i%2==0&&V.filter(function(v){return v.i!=null}).length<SO,el;
 var k=V.filter(function(v){return v.i!=null}).length;
 if(anh){el=document.createElement('img');el.src=A[k];el.alt='';el.draggable=false;el.dataset.i=k}else{el=document.createElement('div');el.textContent=LOI[i%LOI.length]}
 el.className='bay';vt.appendChild(el);V.push({el:el,i:anh?k:null,a:i*2.39996,h:((i+.5)/n-.5)*2,r:anh?.85+(i%3)*.12:.55+(i%5)*.17})}}
